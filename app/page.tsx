@@ -8,6 +8,7 @@ import { FocusHeading, Session } from "./study-session";
 import { StudySetup } from "./study-setup";
 import { SyncPanel } from "./sync-panel";
 import { AntroFinal } from "./antro-final";
+import { MetodoGuide } from "./metodo-guide";
 
 const secondary = "button button-secondary";
 const subjectHref = (id: string) => `#subject/${encodeURIComponent(id)}`;
@@ -90,6 +91,7 @@ function SubjectHome({ subject, progress, onStart }: { subject: Subject; progres
       </div>
       <aside className="rounded-3xl bg-[#25342b] p-7 text-[#f7f3ea]"><p className="text-sm">{subject.demo ? "Recorrido de prueba" : "Tu avance"}</p><p className="my-5 text-6xl">{stats.percent}%</p><ProgressBar percent={stats.percent} /><p className="mt-3 text-sm">{stats.reviewed} de {stats.total} preguntas recorridas</p><p className="mt-3 text-sm text-[#cbd7c7]">{stats.mastered} resueltas o autoevaluadas como logradas. Recorrer no implica dominar.</p></aside>
     </section>
+    {subject.id === "metodologia" && <MetodoGuide onStart={onStart} />}
     <StudySetup subject={subject} progress={progress} onStart={onStart} />
   </div>;
 }

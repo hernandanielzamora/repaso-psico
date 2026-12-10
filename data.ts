@@ -4,6 +4,7 @@ import { atencionQuestions, atencionTopics, atencionUnits } from "./content/aten
 import { proyectivasQuestions, proyectivasTopics, proyectivasUnits } from "./content/proyectivas";
 import type { ProjectionExercise } from "./lib/proyectivas-types";
 import { antroQuestions, antroTopics, antroUnits } from "./content/antro";
+import { metodoQuestions, metodoTopics, metodoUnits } from "./content/metodo";
 
 export type Topic = "RMf" | "Estadística" | "tES" | "Integración";
 export type SubjectId = "psicologia-experimental" | (string & {});
@@ -39,6 +40,14 @@ export type Subject = {
 };
 
 export const subjects: Subject[] = [
+  {
+    id: "metodologia", name: "Metodología de la Investigación", shortName: "Metodología",
+    description: "Del problema al informe: repasá conceptos, reconocé diseños y aprendé a decidir qué medida o análisis pide cada ejercicio.",
+    questionTypes: ["choice", "development", "case-study", "flashcard"], topics: metodoTopics, units: metodoUnits,
+    materialLabel: "Método · recorrido completo del resumen",
+    studyNote: "Basado en Resumen Metodo Completo-1.pdf (87 páginas). Los once bloques organizan el contenido disponible para estudiar; no certifican el programa completo ni el corte de parciales. El PDF señala que no incluye el texto de ética de APA. Los ejemplos numéricos y las fórmulas desarrolladas son apoyos didácticos añadidos a los conceptos del apunte.",
+    accent: "#4c6079", soft: "#e7edf4", mark: "M"
+  },
   {
     id: "antro", name: "Antropología Cultural, Contemporánea y Latinoamericana", shortName: "Antropología",
     description: "Prepará el final con desarrollos, relaciones entre textos y análisis de situaciones. Generá un simulacro integrador o repasá cada lectura de las cinco unidades.",
@@ -126,6 +135,7 @@ export type Question = {
   writtenCriteria?: { expected: string; guidance: string }[];
   media?: MediaAsset;
   projection?: ProjectionExercise;
+  calculation?: { cue: string; rule: string; trap: string; steps: string[] };
 };
 
 const experimentalQuestions: Omit<Question, "subjectId">[] = [
@@ -345,6 +355,7 @@ export const questions: Question[] = [
   ...atencionQuestions,
   ...proyectivasQuestions,
   ...antroQuestions,
+  ...metodoQuestions,
   ...demoQuestions
 ];
 
